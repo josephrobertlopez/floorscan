@@ -1,0 +1,13 @@
+{
+  "scene": "scene0000_00",
+  "gpu": "NVIDIA GeForce RTX 4060 Ti",
+  "vram_total_gb": 16.7,
+  "model_load_s": 4.8,
+  "inference_s": 8.5,
+  "peak_vram_gb": 3.08,
+  "vram_after_load_gb": 1.46,
+  "n_points": 88478,
+  "n_walls": 6,
+  "n_doors": 1,
+  "n_windows": 0
+}

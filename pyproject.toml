@@ -1,0 +1,55 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.backends._legacy:_Backend"
+
+[project]
+name = "floorplan-pipeline"
+version = "0.1.0"
+description = "GoPro walkthrough video → structured building floorplans (SVG/DXF/IFC)"
+readme = "README.md"
+license = {text = "Proprietary"}
+requires-python = ">=3.10"
+authors = [
+    {name = "Joey Lopez", email = "josephrobertlopez@gmail.com"},
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "Topic :: Scientific/Engineering :: GIS",
+    "Programming Language :: Python :: 3.11",
+]
+
+dependencies = [
+    "open3d>=0.18.0",
+    "numpy>=1.24",
+    "torch>=2.1",
+    "torchvision>=0.16",
+    "transformers>=4.36",
+    "ezdxf>=0.18",
+    "ifcopenshell>=0.7",
+    "click>=8.0",
+    "rich>=13.0",
+    "pydantic>=2.0",
+    "rerun-sdk>=0.18",
+]
+
+[project.optional-dependencies]
+dev = [
+    "behave>=1.2.6",
+    "pytest>=7.0",
+    "pytest-cov",
+    "ruff",
+]
+slam = [
+    "torchcodec>=0.1",
+]
+
+[project.scripts]
+floorplan = "floorplan_pipeline.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"

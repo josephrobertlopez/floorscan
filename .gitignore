@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+
+# Pipeline outputs
+output/
+*.ply
+*.rrd
+
+# Models (large files)
+models/
+data/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store

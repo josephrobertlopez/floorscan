@@ -1,0 +1,44 @@
+{
+  "hardware": {
+    "gpu": "NVIDIA GeForce RTX 4060 Ti",
+    "vram_total_gb": 16.7,
+    "torch_version": "2.10.0+cu128",
+    "cuda_version": "12.8"
+  },
+  "model": {
+    "name": "SpatialLM1.1-Qwen-0.5B",
+    "params": "603M",
+    "load_time_s": 4.8,
+    "vram_after_load_gb": 1.46
+  },
+  "inference": {
+    "note": "7/10 scenes completed. Scene 8 (scene0005_00) OOMed without flash-attn (non-flash path uses 5GB extra for softmax)",
+    "smallest_scene": {
+      "scene": "scene0004_01",
+      "pts": 33245,
+      "time_s": 4.1,
+      "vram_gb": 2.12
+    },
+    "first_scene": {
+      "scene": "scene0000_00",
+      "pts": 88478,
+      "time_s": 5.8,
+      "vram_gb": 3.08
+    },
+    "oom_at": "scene0005_00 \u2014 non-flash-attn softmax tried to allocate 5.04GB",
+    "fix": "Install flash-attn (requires matching torch+CUDA wheel) or reduce point count"
+  },
+  "accuracy": {
+    "scene0000_00": "Walls 6/6 (100%), Doors 1/2 (50%), Windows 0/1 (0%)",
+    "scene0004_01": "Walls 4/4 (100%), Doors 1/1 (100%), Windows 1/0 (false positive)",
+    "note": "Wall detection is strong. Door/window detection varies by scene complexity."
+  },
+  "key_numbers_for_business": {
+    "inference_time_per_scene": "4-9 seconds",
+    "peak_vram_small_scene": "2.12 GB",
+    "peak_vram_medium_scene": "3.08 GB",
+    "peak_vram_with_flash_attn": "expected ~2-4 GB (paper claims)",
+    "model_load_time": "4.8 seconds (one-time)",
+    "wall_detection_accuracy": "100% on tested scenes (6/6, 4/4)"
+  }
+}
