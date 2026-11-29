@@ -1,5 +1,9 @@
 # FloorScan
 
+> **Status:** Prototype. Needs a CUDA GPU.
+>
+> **Family:** Research
+
 GoPro walkthrough → architectural floorplan in minutes.
 
 Record a video walkthrough of any building. FloorScan runs SLAM to build a 3D point cloud, cleans and scales it, feeds it through SpatialLM for wall/door/window detection, and exports to SVG, DXF, or IFC.
